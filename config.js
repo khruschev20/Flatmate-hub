@@ -4,6 +4,6 @@
   service_role key, database password, or other secret in this file.
 */
 window.FLATMATE_CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT-ID.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  SUPABASE_URL: "https://ynyxgjltrbbcarmxqsai.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_L-7Jdipy3A9mWmvSw5nlng_D0M-TX_Y"
 };
