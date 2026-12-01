@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15251f">
+  <meta name="description" content="A shared household hub for chores, groceries, cleaning and flat expenses.">
+  <title>Flatmate Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <main id="auth-screen" class="auth-screen">
+    <section class="auth-card">
+      <a class="brand auth-brand" href="#"><span class="brand-mark">FH</span><span><b>flatmate</b><small>HOUSEHOLD HUB</small></span></a>
+      <div class="auth-intro"><span class="eyebrow">A BETTER WAY TO SHARE A HOME</span><h1>Good homes run<br><em>on teamwork.</em></h1><p>Keep chores, shopping and shared costs in one calm place.</p></div>
+      <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Sign in</button><button class="auth-tab" data-auth-tab="signup">Create account</button></div>
+      <form id="login-form" class="auth-form">
+        <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Your password" required></label>
+        <button class="button button-primary full-width" type="submit">Sign in <span>→</span></button>
+      </form>
+      <form id="signup-form" class="auth-form hidden">
+        <label>Your name<input name="name" type="text" autocomplete="name" maxlength="50" placeholder="e.g. Alex" required></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required></label>
+        <button class="button button-primary full-width" type="submit">Create account <span>→</span></button>
+      </form>
+      <p id="auth-message" class="form-message" aria-live="polite"></p>
+      <p class="auth-footnote">Your household data is private to signed-in members.</p>
+    </section>
+    <aside class="auth-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-note"><span>✦</span><b>Less admin.<br>More living.</b><small>Chores • Groceries • Shared costs</small></div><div class="art-bottom">MADE FOR THE PEOPLE YOU LIVE WITH</div></aside>
+  </main>
+
+  <main id="setup-screen" class="setup-screen hidden">
+    <section class="setup-card">
+      <a class="brand" href="#"><span class="brand-mark">FH</span><span><b>flatmate</b><small>HOUSEHOLD HUB</small></span></a>
+      <span class="eyebrow">LET'S GET YOUR HOME SET UP</span>
+      <h1>Start your household.</h1>
+      <p class="subheading">Create a household and invite your flatmates, or join one with an invite code.</p>
+      <div class="setup-grid">
+        <form id="create-household-form" class="setup-option">
+          <div class="option-icon">⌂</div><h2>Create a household</h2><p>Set up a shared space and become its administrator.</p>
+          <label>Household name<input name="household" maxlength="60" placeholder="e.g. The Green House" required></label>
+          <label>Your display name<input name="displayName" maxlength="50" placeholder="How flatmates know you" required></label>
+          <button class="button button-primary full-width" type="submit">Create household</button>
+        </form>
+        <form id="join-household-form" class="setup-option">
+          <div class="option-icon">↗</div><h2>Join a household</h2><p>Enter the invite code shared by your flatmate.</p>
+          <label>Invite code<input name="code" maxlength="20" autocapitalize="characters" placeholder="e.g. A1B2C3D4E5" required></label>
+          <label>Your display name<input name="displayName" maxlength="50" placeholder="How flatmates know you" required></label>
+          <button class="button button-outline full-width" type="submit">Join household</button>
+        </form>
+      </div>
+      <p id="setup-message" class="form-message" aria-live="polite"></p>
+      <button id="setup-signout" class="text-button">Sign out</button>
+    </section>
+  </main>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark">FH</span><span><b>flatmate</b><small>HOUSEHOLD HUB</small></span></a>
+      <div class="household-card"><span class="eyebrow">YOUR HOUSEHOLD</span><strong id="side-household-name">Our Flat</strong><div class="sync-line"><i></i><span>Live household</span></div></div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">▦</span>Overview</button>
+        <button class="nav-link" data-view="chores"><span class="nav-icon">✓</span>Chores <span id="nav-chore-count" class="nav-count">0</span></button>
+        <button class="nav-link" data-view="groceries"><span class="nav-icon">＋</span>Groceries <span id="nav-grocery-count" class="nav-count">0</span></button>
+        <button class="nav-link" data-view="cleaning"><span class="nav-icon">✧</span>Cleaning rota</button>
+        <button class="nav-link" data-view="money"><span class="nav-icon">R</span>Household money</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="people-preview"><span class="eyebrow">THE HOUSEMATES</span><div id="sidebar-members" class="avatar-stack"></div><button class="text-button" data-view="settings">Household settings ↗</button></div>
+        <div class="sidebar-note"><span>🏡</span><p>A happier home starts with everyone pitching in.</p></div>
+        <div class="sidebar-footer">FLATMATE HUB <span>•</span> SHARED EDITION</div>
+      </div>
+    </aside>
+
+    <section class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">FH</span><b>flatmate</b></div>
+        <div class="breadcrumb"><span>HOUSEHOLD</span><span class="crumb-divider">/</span><strong id="breadcrumb-title">Overview</strong></div>
+        <div class="topbar-actions">
+          <span id="today-label" class="today-label"></span>
+          <button id="notifications-button" class="icon-button notification-button" title="Notifications" aria-label="Notifications">♧<span id="notification-dot" class="notification-dot hidden"></span></button>
+          <button id="enable-alerts-button" class="icon-button" title="Enable desktop alerts" aria-label="Enable desktop alerts">◉</button>
+          <button id="profile-button" class="profile-button"><span id="profile-avatar" class="profile-avatar">A</span><span id="profile-name">Account</span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <section id="view-overview" class="view active">
+        <div class="welcome-row"><div><span class="eyebrow" id="welcome-date">YOUR SHARED HOME</span><h1>Let's keep things <em>in balance.</em></h1><p class="subheading">A little coordination makes living together easier.</p></div><button class="button button-primary" data-view="chores">＋ Add a task</button></div>
+        <div class="stats-grid">
+          <article class="stat-card stat-dark"><div class="stat-top"><span>Open chores</span><span class="stat-symbol">✓</span></div><strong id="stat-chores">0</strong><small>Still to be done</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Groceries needed</span><span class="stat-symbol">🛒</span></div><strong id="stat-groceries">0</strong><small>Items on the shared list</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Cleaning this week</span><span class="stat-symbol">✧</span></div><strong id="stat-cleaning">0</strong><small>Jobs on the rota</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Housemates</span><span class="stat-symbol">♙</span></div><strong id="stat-members">0</strong><small>Sharing the household</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">THE TO-DO LIST</span><h2>Up next</h2></div><button class="quiet-link" data-view="chores">View all ↗</button></div><div id="dashboard-chores" class="compact-list"></div></section>
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">DON'T FORGET</span><h2>Grocery run</h2></div><button class="quiet-link" data-view="groceries">Open list ↗</button></div><div id="dashboard-groceries" class="grocery-preview"></div><button class="button button-soft full-width" data-view="groceries">＋ Add grocery item</button></section>
+        </div>
+        <div class="dashboard-grid lower-grid">
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">A LITTLE TEAMWORK</span><h2>Cleaning rota</h2></div><button class="quiet-link" data-view="cleaning">See schedule ↗</button></div><div id="dashboard-cleaning" class="rota-strip"></div></section>
+          <section class="panel money-preview"><div class="panel-heading"><div><span class="eyebrow">THE SHARED POT</span><h2>This month's costs</h2></div><button class="quiet-link" data-view="money">View details ↗</button></div><strong id="dashboard-spend" class="large-money">R0.00</strong><p class="muted">Shared expenses recorded this month</p><div id="dashboard-balance-preview" class="balance-preview"></div></section>
+        </div>
+        <p class="live-note"><span>●</span> Connected to your household. Changes sync live across signed-in devices.</p>
+      </section>
+
+      <section id="view-chores" class="view">
+        <div class="page-heading"><div><span class="eyebrow">SHARE THE LOAD</span><h1>Household chores</h1><p class="subheading">Assign the everyday jobs, set a due date and keep track together.</p></div></div>
+        <form id="chore-form" class="inline-form panel"><label>Chore<input name="title" maxlength="100" placeholder="e.g. Take out the bins" required></label><label>Assign to<select name="assignee" class="member-select" required></select></label><label>Due date<input name="due" type="date" required></label><label>Repeats<select name="frequency"><option value="Once">Once</option><option>Daily</option><option>Weekly</option><option>Fortnightly</option><option>Monthly</option></select></label><button class="button button-primary" type="submit">＋ Add chore</button></form>
+        <div class="filter-row"><div class="filter-pills" id="chore-filters"><button class="filter-pill active" data-filter="open">To do</button><button class="filter-pill" data-filter="all">All</button><button class="filter-pill" data-filter="done">Completed</button></div><span id="chore-result-count" class="result-count"></span></div>
+        <div id="chore-list" class="task-list"></div>
+      </section>
+
+      <section id="view-groceries" class="view">
+        <div class="page-heading"><div><span class="eyebrow">PLAN THE SHOP</span><h1>Grocery list</h1><p class="subheading">One shared list, so nobody buys the third bottle of dish soap.</p></div></div>
+        <form id="grocery-form" class="inline-form panel"><label>Item<input name="name" maxlength="100" placeholder="e.g. Milk" required></label><label>Quantity<input name="quantity" maxlength="40" placeholder="e.g. 2 litres"></label><label>Category<select name="category"><option>Fresh</option><option>Pantry</option><option>Household</option><option>Other</option></select></label><button class="button button-primary" type="submit">＋ Add item</button></form>
+        <div class="grocery-summary panel"><div><strong id="grocery-remaining">0</strong><span>still to buy</span></div><div class="progress-track"><span id="grocery-progress"></span></div><div><strong id="grocery-bought">0</strong><span>bought</span></div></div>
+        <div class="panel list-panel"><div class="panel-heading"><div><span class="eyebrow">SHARED SHOPPING LIST</span><h2>What the flat needs</h2></div><button id="clear-bought-button" class="quiet-link">Clear bought items</button></div><div id="grocery-list" class="full-grocery-list"></div></div>
+      </section>
+
+      <section id="view-cleaning" class="view">
+        <div class="page-heading"><div><span class="eyebrow">A FRESH START</span><h1>Cleaning rota</h1><p class="subheading">Make shared spaces everyone's responsibility.</p></div></div>
+        <form id="cleaning-form" class="inline-form panel"><label>Cleaning task<input name="title" maxlength="100" placeholder="e.g. Clean the bathroom" required></label><label>Assign to<select name="assignee" class="member-select" required></select></label><label>Due date<input name="due" type="date" required></label><label>Repeats<select name="frequency"><option>Weekly</option><option>Daily</option><option>Fortnightly</option><option>Monthly</option><option>Once</option></select></label><button class="button button-primary" type="submit">＋ Add to rota</button></form>
+        <div id="cleaning-list" class="rota-list"></div>
+      </section>
+
+      <section id="view-money" class="view">
+        <div class="page-heading"><div><span class="eyebrow">KEEP IT FAIR</span><h1>Household money</h1><p class="subheading">Track shared expenses and contributions, and see who has paid what.</p></div><label class="month-picker">MONTH<input id="money-month" type="month"></label></div>
+        <div class="money-stats"><article class="money-stat"><span>Shared expenses</span><strong id="month-expenses">R0.00</strong></article><article class="money-stat"><span>Contributions in</span><strong id="month-contributions">R0.00</strong></article><article class="money-stat"><span>Per-person expense share</span><strong id="month-share">R0.00</strong></article></div>
+        <div class="money-grid">
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">MONEY OUT</span><h2>Add an expense</h2></div></div><form id="expense-form" class="stack-form"><label>Description<input name="description" maxlength="100" placeholder="e.g. Electricity or groceries" required></label><div class="form-two"><label>Amount (R)<input name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label><label>Paid by<select name="paidBy" class="member-select" required></select></label></div><div class="form-two"><label>Category<select name="category"><option>Groceries</option><option>Utilities</option><option>Cleaning</option><option>Household</option><option>Other</option></select></label><label>Date<input name="date" type="date" required></label></div><button class="button button-primary full-width" type="submit">＋ Record expense</button></form></section>
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">MONEY IN</span><h2>Record a contribution</h2></div></div><form id="contribution-form" class="stack-form"><label>Contributed by<select name="member" class="member-select" required></select></label><div class="form-two"><label>Amount (R)<input name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label><label>Contribution date<input name="date" type="date" required></label></div><label>Note<input name="note" maxlength="100" placeholder="e.g. December household contribution"></label><button class="button button-primary full-width" type="submit">＋ Record contribution</button></form></section>
+        </div>
+        <section class="panel balances-panel"><div class="panel-heading"><div><span class="eyebrow">THE FAIR SHARE</span><h2>Monthly member balances</h2><p class="muted small">Positive means they have paid more than their share; negative means they still owe the household.</p></div></div><div id="member-balances" class="member-balances"></div></section>
+        <section class="panel transactions-panel"><div class="panel-heading"><div><span class="eyebrow">MONTHLY ACTIVITY</span><h2>Expenses and contributions</h2></div></div><div id="transactions-list" class="transactions-list"></div></section>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="page-heading"><div><span class="eyebrow">YOUR HOUSEHOLD</span><h1>Settings & members</h1><p class="subheading">Manage your household, invite flatmates and update your name.</p></div></div>
+        <div class="settings-grid"><section class="panel"><span class="eyebrow">INVITE YOUR FLATMATES</span><h2>Share your invite code</h2><p class="muted">Anyone with this code can request to join your household. Only share it with people who live with you.</p><div class="invite-code-row"><strong id="invite-code">··········</strong><button id="copy-invite-button" class="button button-outline">Copy code</button></div><p class="small muted">New members need to create their own account before joining.</p></section>
+          <section class="panel"><span class="eyebrow">YOUR PROFILE</span><h2>How should we call you?</h2><form id="profile-form" class="stack-form"><label>Display name<input name="displayName" maxlength="50" required></label><button class="button button-primary" type="submit">Save name</button></form><div class="account-line"><span id="account-email" class="muted small"></span><button id="signout-button" class="text-button danger-text">Sign out</button></div></section></div>
+        <section class="panel members-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR HOUSEHOLD</span><h2>Housemates</h2></div><span id="member-count-label" class="result-count"></span></div><div id="settings-members" class="settings-members"></div></section>
+        <p class="security-note">Your household is protected by database access rules. Other signed-in users cannot read your chores, shopping list or money records unless they are members of this household.</p>
+      </section>
+    </section>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="active" data-view="overview"><span>▦</span>Home</button>
+    <button data-view="chores"><span>✓</span>Chores</button>
+    <button data-view="groceries"><span>＋</span>Groceries</button>
+    <button data-view="cleaning"><span>✧</span>Cleaning</button>
+    <button data-view="money"><span>R</span>Money</button>
+  </nav>
+  </div>
+
+  <div id="notifications-popover" class="notifications-popover hidden"><div class="popover-heading"><b>Notifications</b><button id="mark-all-read" class="quiet-link">Mark all read</button></div><div id="notifications-list"></div></div>
+  <dialog id="confirm-dialog" class="confirm-dialog"><form method="dialog"><h3 id="confirm-title">Are you sure?</h3><p id="confirm-copy" class="muted"></p><div class="dialog-actions"><button class="button button-outline" value="cancel">Cancel</button><button id="confirm-accept" class="button button-danger" value="confirm">Confirm</button></div></form></dialog>
+  <footer class="mobile-footer"><span>FLATMATE HUB</span><span>SHARED HOME, SHARED RESPONSIBILITY.</span></footer>
+</body>
+</html>
